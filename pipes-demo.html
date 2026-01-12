@@ -1,0 +1,76 @@
+<div>
+  <h2>Pipes Demo</h2>
+  <section>
+    <p><strong>Original:</strong> {{ text }}</p>
+    <p><strong>Transformed:</strong> {{ text | uppercase }}</p>
+    <p><strong>Today's date:</strong> {{ presentDate }}</p>
+    <p><strong>Today's date (formatted):</strong> {{ presentDate | date }}</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <p>Short date: {{ presentDate | date:'shortDate' }}</p>
+    <p>Full date: {{ presentDate | date:'fullDate' }}</p>
+    <p>Custom format (M/dd/yyyy): {{ presentDate | date:'M/dd/yyyy' }}</p>
+    <p>Time (h:mm): {{ presentDate | date:'h:mm' }}</p>
+    <p>&lt;Your Name Here&gt;</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <p>Date with uppercase: {{ presentDate | date:'fullDate' | uppercase }}</p>
+    <p>Date with lowercase: {{ presentDate | date:'medium' | lowercase }}</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <p>Price (EUR): {{ price | currency : 'EUR' }}</p>
+    <p>Price (USD): {{ price | currency : 'USD' }}</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h3>Slice Pipe</h3>
+    <p>Start index (2): {{ fruits | slice:2 }}</p>
+    <p>Start and end index (1:4): {{ fruits | slice:1:4 }}</p>
+    <p>Negative index (-2): {{ fruits | slice:-2 }}</p>
+    <p>Negative start and end (-4 to -2): {{ fruits | slice:-4:-2 }}</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h3>Number & Percent Pipes</h3>
+    <p>Decimal 1: {{ decimalNumber1 | number }}</p>
+    <p>Decimal 2: {{ decimalNumber2 | number }}</p>
+    <p>Percent A: {{ a | percent }}</p>
+    <p>Percent B (4.3-5): {{ b | percent: '4.3-5' }}</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h3>Text & Object Transformation</h3>
+    <p>{{ 'some string' | titlecase }}</p>
+    <p>{{ 'tHIs is mIXeD CaSe' | titlecase }}</p>
+    <p>{{ "it's non-trivial question" | titlecase }}</p>
+
+    <div style="margin-top: 10px;">
+      <p><strong>Without JSON pipe:</strong></p>
+      <pre>{{ object }}</pre>
+      <p><strong>With JSON pipe:</strong></p>
+      <pre>{{ object | json }}</pre>
+    </div>
+  </section>
+
+  <hr>
+
+  <section>
+    <h3>Async Pipe</h3>
+    <p>Seconds changing in Time: {{ currentTime$ | async | date:'mediumTime' }}</p>
+  </section>
+</div>
